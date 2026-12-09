@@ -1,0 +1,21 @@
+name: User Validation Tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  basic-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Run validation tests
+        run: |
+          test "$(bash validate-user.sh Jesse test123)" = "PASS"
+          test "$(bash validate-user.sh abcdefghijklmn test123)" = "FAIL"
+          test "$(bash validate-user.sh Jesse 123456789)" = "FAIL"
+          echo "All tests passed"
