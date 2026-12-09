@@ -1,0 +1,42 @@
+  501  cd ~/devops
+  502  gh repo create mock-ca2-guided --public --add-readme
+  503  git clone git@github.com:tanaekehh-svg/mock-ca2-guided.git
+  504  cd mock-ca2-guided
+  505  git status
+  506  nano validate-user.sh
+  507  bash validate-user.sh "Jesse" "test123"
+  508  bash validate-user.sh "abcdefghijklmn" "test123"
+  509  bash validate-user.sh "Jesse" "123456789"
+  510  mkdir -p .github/workflows
+  511  nano .github/workflows/usertests.yml
+  512  cat -n github/workflows/usertests.yml
+  513  cat -n .github/workflows/usertets.yml
+  514  cat -n .github/workflows/usertests.yml
+  515  git add validate-user.sh .github/workflows/usertests.yml
+  516  git commit -m "Initial validation tests"
+  517  git push origin main
+  518  gh run list --limit 3
+  519  gh run list --limit 3 --json databaseId,displayTitle,status,conclusion
+  520  git switch -c test
+  521  git branch --show-current
+  522  nano validate-user.sh
+  523  bash validate-user.sh "abcdefghijklmn" "test123"
+  524  git add validate-user.sh
+  525  git commit -m "Increase username limit to 16"
+  526  git push -u origin test
+  527  gh run list --limit 3
+  528  nano.github/workflows/usertests.yml
+  529  nano .github/workflows/usertests.yml
+  530  cat -n .github/workflows/usertests.yml
+  531  git add .github/workflows/usertests.yml
+  532  git commit -m "Enable CI on main and test branches"
+  533  git push origin test
+  534  gh run list --limit 3
+  535  gh run view 48333953741
+  536  git switch main
+  537  git pull origin main
+  538  git merge test
+  539  git push origin main
+  540  gh run list --limit 3
+  541  gh run view 48334396110
+  542  history > history.txt
