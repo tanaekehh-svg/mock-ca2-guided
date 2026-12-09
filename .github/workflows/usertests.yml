@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - test
 
 jobs:
   basic-tests:
@@ -16,6 +17,7 @@ jobs:
       - name: Run validation tests
         run: |
           test "$(bash validate-user.sh Jesse test123)" = "PASS"
-          test "$(bash validate-user.sh abcdefghijklmn test123)" = "FAIL"
+          test "$(bash validate-user.sh abcdefghijklmn test123)" = "PASS"
+          test "$(bash validate-user.sh abcdefghijklmnopq test123)" = "FAIL"
           test "$(bash validate-user.sh Jesse 123456789)" = "FAIL"
           echo "All tests passed"
